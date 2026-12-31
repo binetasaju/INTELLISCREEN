@@ -24,7 +24,7 @@ Claude reminds you at the end of each round. The cycle: **my fork → Devu's rep
 
 Remotes: `origin` = binetasaju/INTELLISCREEN (your fork), `upstream` = DevuSunish/INTELLISCREEN.
 GitHub CLI is at `C:\Users\user\Desktop\GitHubCLI\bin\gh.exe` (portable; add its `bin` folder to PATH to type `gh`).
-Current working branch: `feature/faster-sign-in`.
+Each round has its own new branch from `main`.
 
 ---
 
@@ -58,6 +58,11 @@ Everything is ready in the code (`render.yaml`, `backend/Dockerfile`, R2 storage
 - [x] **Speech to text:** Deepgram key is in `backend\.env` (2026-12-30); checked with a computer-made voice.
 - [ ] Try speech to text on the phone with your own voice, then check the words in the finished assessment.
 - [x] **Children's voices and Deepgram:** confirmed as okay by the project owner (2026-12-30). Each child still needs the parent's speech-to-text consent in the app.
+- [ ] **Reports on the phone:** Progress → View full report, and one report under Previous reports → View this report.
+- [ ] **Recording on the phone:** make one real reading recording, press Stop, then Try Again.
+- [ ] Go through one of the new module pages on the phone from start to end.
+- [ ] **Send Claude the adaptive questions and training methods:** the questions with correct answers for each skill; which are easy or hard, or for which age; what the adult does in training, what happens after a wrong answer, and how often to train; when a new test appears.
+- [ ] **Ask your guide** about the Session 2 sound questions for ages 11–15: the guide document has no answers for them.
 - [ ] **Tell Claude when the model is good**, so recordings are deleted automatically.
 
 ## ✅ Done
@@ -65,15 +70,12 @@ Everything is ready in the code (`render.yaml`, `backend/Dockerfile`, R2 storage
 **2026-12-31: Progress shows reports; adaptive tests wait for their questions**
 - [x] Progress: View full report opens it in the app; each screening under "Previous reports" has its own report. Levels and training will show here too.
 - [x] The Adaptive tab is for new tests and training. Both are built but switched off: the tab says "Coming soon".
-- [ ] **Waiting for the user:** the questions and the training methods. Then replace the sample questions in `backend/lib/src/core/adaptive_content.dart`, adapt the training pages, and set `adaptiveReady` to true in `frontend/lib/models/adaptive.dart`.
 
 **2026-12-31: all modules share one page style**
 - [x] Reading, Phonological, RAN and Memory now use the same full-screen steps as Handwriting: instructions on lilac, tasks on mint, Back and Next at the bottom. The separate module title and guide screen is gone.
 - [x] Reading has a last page to check the words of the recording.
 - [x] Tests go through every page of every module, upright and sideways, with large text.
 - [x] After Stop, every timed or recorded task shows Try Again, also in full screen. The last attempt is kept until the new one is saved; a failed save can be sent again.
-- [ ] Run integration_test/app_flow_test.dart again: it was changed for the new pages but not run (needs a test server).
-- [ ] Try the new module pages on the phone.
 
 **2026-12-30: adaptive tests, Profile and finished modules**
 - [x] Adaptive tab (now four tabs: Home, Adaptive, Progress, Profile): short tests in memory, sounds, reading and spelling that follow the child's level. They open after a finished screening.
@@ -84,7 +86,6 @@ Everything is ready in the code (`render.yaml`, `backend/Dockerfile`, R2 storage
 **2026-12-30: Session 2, progress over time, new opening and login pages**
 - [x] Session 2 for all four age groups, word for word from ASSESSOR_QUESTION_GUIDE.md (a test compares them): letter sounds (ages 5–7), yes/no rhyming, numbers said backwards. The session is chosen before starting; after a finished Session 1 the app suggests Session 2.
 - [x] Ages 11–13 and 14–15 have no answer key for the Session 2 sound questions in the guide, so the assessor judges those answers.
-- [ ] **You:** ask your guide whether those answers should be added.
 - [x] Progress over time: finished screenings with the same session and age group are compared (times, correct answers, longest number sequence). No percentages and no diagnosis. Also in the PDF report.
 - [x] "Waiting to upload" banner on the activity pages.
 - [x] Assessor list is calmer: one card, a coloured letter per child, small filters, a filled button only for open screenings.
@@ -187,6 +188,11 @@ Everything is ready in the code (`render.yaml`, `backend/Dockerfile`, R2 storage
 - [x] HOW_TO_RUN.md: Dart server, Android, delete command, going online, Linux needs `libsecret-1-dev`.
 
 ## 🔨 To do (Claude)
+
+### Next
+- [ ] Run the long start-to-finish test (`integration_test/app_flow_test.dart`) with the new module pages. It was changed but not run; it needs a test server, never the user's phone.
+- [ ] Update `prompt_ui.md`: four tabs, Adaptive "Coming soon", Profile, reports in Progress, the shared module pages, Try Again, full screen, module finished page and locked modules.
+- [ ] When the user sends the adaptive questions and training methods: replace the sample questions in `backend/lib/src/core/adaptive_content.dart`, adapt the training pages, and set `adaptiveReady` to true in `frontend/lib/models/adaptive.dart`.
 
 ### After the server is online
 - [ ] Make the Render address the app's default; remove plain-HTTP access (`usesCleartextTraffic`).
